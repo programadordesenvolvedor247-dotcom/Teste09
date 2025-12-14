@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Mapa com Histórico</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+}
+
+button {
+    width: 95%;
+    margin: 10px;
+    padding: 14px;
+    font-size: 16px;
+    background: #1a73e8;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+}
+
+#info, #historico {
+    background: #fff;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<button onclick="abrirMapa()">🗺️ Abrir mapa</button>
+
+<div id="info">
+    <strong>Endereço salvo:</strong>
+    <p id="endereco">Mapa do Google</p>
+</div>
+
+<div id="historico">
+    <strong>Histórico:</strong>
+    <ul id="listaHistorico"></ul>
+</div>
+
+<script>
+const linkMapa = "https://share.google/thGKMjd2QXIGQNLJD";
+
+function abrirMapa() {
+    window.open(linkMapa, "_blank");
+    salvarHistorico("Google Maps – endereço salvo");
+    carregarHistorico();
+}
+
+function salvarHistorico(texto) {
+    let historico = JSON.parse(localStorage.getItem("historicoMapa")) || [];
+    historico.unshift(texto);
+    historico = historico.slice(0, 10);
+    localStorage.setItem("historicoMapa", JSON.stringify(historico));
+}
+
+function carregarHistorico() {
+    const lista = document.getElementById("listaHistorico");
+    lista.innerHTML = "";
+
+    const historico = JSON.parse(localStorage.getItem("historicoMapa")) || [];
+    historico.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        lista.appendChild(li);
+    });
+}
+
+carregarHistorico();
+</script>
+
+</body>
+</html>
